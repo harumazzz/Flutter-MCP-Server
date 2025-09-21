@@ -21,17 +21,20 @@ A Model Context Protocol (MCP) server for generating Flutter code components, bu
 ## 🛠️ Installation
 
 1. Clone the repository:
+
 ```bash
 git clone https://github.com/harumazzz/Flutter-MCP-Server.git
 cd flutter_mcp
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Build the project:
+
 ```bash
 npm run build
 ```
@@ -39,19 +42,25 @@ npm run build
 ## 🎯 Usage
 
 ### Running the MCP Server
+
 Start the MCP server for AI assistant integration:
+
 ```bash
 npm start
 ```
 
 ### Development Mode
+
 Start the development server with hot reload:
+
 ```bash
 npm run dev
 ```
 
 ### MCP Inspector
+
 Test the MCP server tools using the Model Context Protocol inspector:
+
 ```bash
 npm run mcp
 ```
@@ -68,18 +77,22 @@ The server provides the following tools for AI assistants:
 6. **addInterceptorCommands** - Add HTTP interceptors for API communication
 
 ### Code Quality
+
 Format code with Prettier:
+
 ```bash
 npm run format
 ```
 
 Lint code with ESLint:
+
 ```bash
 npm run lint
 npm run lint:fix
 ```
 
 Run tests:
+
 ```bash
 npm test
 ```
@@ -91,21 +104,25 @@ npm test
 This MCP server is designed to work with AI assistants that support the Model Context Protocol. Here are some example requests you can make:
 
 **Generate a Flutter project:**
+
 ```
 Create a new Flutter project called "my_app" with clean architecture
 ```
 
 **Generate a data model:**
+
 ```
 Generate a User model with fields: id (int), name (String), email (String), age (int?)
 ```
 
 **Generate BLoC components:**
+
 ```
 Create a BLoC for authentication with login, logout, and refresh token events
 ```
 
 **Generate a repository:**
+
 ```
 Create a UserRepository for the authentication feature with CRUD operations
 ```
@@ -118,17 +135,20 @@ For development and testing, you can also use the tools programmatically:
 import { generateModelTool } from './src/generator/generate_model/function.js';
 
 // Example: Generate a User model
-const result = await generateModelTool.execute({
-  entity: 'User',
-  feature: 'authentication',
-  fields: [
-    { name: 'id', type: 'int', isRequired: true },
-    { name: 'name', type: 'String', isRequired: true },
-    { name: 'email', type: 'String', isRequired: true },
-    { name: 'age', type: 'int?', isRequired: false }
-  ],
-  modelType: ['request', 'response']
-}, {});
+const result = await generateModelTool.execute(
+  {
+    entity: 'User',
+    feature: 'authentication',
+    fields: [
+      { name: 'id', type: 'int', isRequired: true },
+      { name: 'name', type: 'String', isRequired: true },
+      { name: 'email', type: 'String', isRequired: true },
+      { name: 'age', type: 'int?', isRequired: false },
+    ],
+    modelType: ['request', 'response'],
+  },
+  {}
+);
 ```
 
 ## 📂 Project Structure
@@ -141,7 +161,7 @@ flutter_mcp/
 │   │   │   ├── execute.ts
 │   │   │   ├── function.ts
 │   │   │   └── schema/
-│   │   ├── add_logger/              # Logger utility generation  
+│   │   ├── add_logger/              # Logger utility generation
 │   │   │   ├── execute.ts
 │   │   │   ├── function.ts
 │   │   │   └── schema/
@@ -184,26 +204,28 @@ flutter_mcp/
 
 ## 🔧 Available Scripts
 
-| Script | Description |
-|--------|-------------|
-| `npm run build` | Compile TypeScript to JavaScript |
-| `npm start` | Run the MCP server |
-| `npm run dev` | Start development server with hot reload |
-| `npm run mcp` | Run MCP inspector for testing tools |
-| `npm run clean` | Remove the dist directory |
-| `npm run lint` | Run ESLint |
-| `npm run lint:fix` | Run ESLint with auto-fix |
-| `npm run format` | Format code with Prettier |
-| `npm test` | Run Jest tests |
+| Script             | Description                              |
+| ------------------ | ---------------------------------------- |
+| `npm run build`    | Compile TypeScript to JavaScript         |
+| `npm start`        | Run the MCP server                       |
+| `npm run dev`      | Start development server with hot reload |
+| `npm run mcp`      | Run MCP inspector for testing tools      |
+| `npm run clean`    | Remove the dist directory                |
+| `npm run lint`     | Run ESLint                               |
+| `npm run lint:fix` | Run ESLint with auto-fix                 |
+| `npm run format`   | Format code with Prettier                |
+| `npm test`         | Run Jest tests                           |
 
 ## 🧪 Testing
 
 The project includes Jest for testing. Test files should be placed in:
+
 - `src/**/*.test.ts`
 - `src/**/*.spec.ts`
 - `src/**/__tests__/**/*.ts`
 
 Run tests with:
+
 ```bash
 npm test
 ```
@@ -211,6 +233,7 @@ npm test
 ## 📦 Dependencies
 
 ### Production Dependencies
+
 - **@modelcontextprotocol/sdk**: Model Context Protocol SDK for server implementation
 - **chalk**: Terminal string styling for better console output
 - **change-case**: String case conversion utilities
@@ -218,6 +241,7 @@ npm test
 - **winston**: Advanced logging library
 
 ### Development Dependencies
+
 - **TypeScript**: Static type checking and modern JavaScript features
 - **ts-node**: Execute TypeScript directly in development
 - **nodemon**: Development server with hot reload

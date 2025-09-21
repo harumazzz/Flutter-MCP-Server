@@ -5,7 +5,7 @@ export const generateModelTool = tool({
   name: 'generateModelCommands',
   title: 'Model and Entity generators',
   description:
-    'Generates data models and domain entities with Freezed annotations for a Flutter project. Creates both data models (with fromJson/toJson) and domain entities (with mapper extensions). Uses @JsonKey annotations for easy customization and follows clean architecture patterns.',
+    'ONLY generates data models and domain entities with Freezed annotations when EXPLICITLY requested by the user. This tool exclusively creates model files and should NOT be called automatically with other operations. Use this tool only when the user specifically asks for data models or entities. Creates both data models (with fromJson/toJson) and domain entities (with mapper extensions). Uses @JsonKey annotations for easy customization and follows clean architecture patterns.',
   input: {
     entity: z.string().describe('The name of the entity, e.g., User, Major.'),
     feature: z
